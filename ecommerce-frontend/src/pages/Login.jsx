@@ -1,124 +1,146 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
-import "./login.css";
+
+import "../styles/login.css";
 
 const Login = () => {
-  const navigate = useNavigate();
+    const navigate = useNavigate();
 
-  const [form, setForm] = useState({
-    username: "",
-    password: ""
-  });
-
-  const [loading, setLoading] = useState(false);
-
-
-
-  // AUTO REDIRECT IF TOKEN VALID
-
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-
-    if (!token) return;
-
-    try {
-      const decoded = jwtDecode(token);
-      const now = Date.now() / 1000;
-
-      if (decoded.exp > now) {
-        navigate("/products");
-      } else {
-        localStorage.removeItem("token");
-      }
-
-    } catch {
-      localStorage.removeItem("token");
-    }
-  }, []);
-
-
-  // INPUT CHANGE
- 
-  const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value
+    const [form, setForm] = useState({
+        username: "",
+        password: "",
     });
-  };
 
+    const [loading, setLoading] = useState(false);
 
-  
-  // LOGIN
-  
-  const handleLogin = async () => {
-    if (!form.username || !form.password) {
-      alert("Please enter username and password");
-      return;
-    }
+    useEffect(() => {
+        const token =
+            localStorage.getItem("token");
 
-    try {
-      setLoading(true);
+        if (!token) {
+            return;
+        }
 
-      const res = await fetch("http://localhost:8000/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(form)
-      });
+        try {
+            const decoded =
+                jwtDecode(token);
 
-      const data = await res.json();
+            const now =
+                Date.now() / 1000;
 
-      if (!res.ok) {
-        throw new Error(data.detail || "Login failed");
-      }
+            if (decoded.exp > now) {
+                navigate("/products");
+            } else {
+                localStorage.removeItem(
+                    "token"
+                );
+            }
+        } catch {
+            localStorage.removeItem(
+                "token"
+            );
+        }
+    }, [navigate]);
 
-      localStorage.setItem("token", data.access_token);
+    const handleChange = (event) => {
+        const { name, value } =
+            event.target;
 
-      alert("Login successful");
-      navigate("/products");
+        setForm((currentForm) => ({
+            ...currentForm,
+            [name]: value,
+        }));
+    };
 
-    } catch (err) {
-      alert(err.message);
+    const handleLogin = async () => {
+        if (
+            !form.username ||
+            !form.password
+        ) {
+            alert(
+                "Please enter username and password"
+            );
+            return;
+        }
 
-    } finally {
-      setLoading(false);
-    }
-  };
+        try {
+            setLoading(true);
 
+            const res = await fetch(
+                "http://localhost:8000/login",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type":
+                            "application/json",
+                    },
+                    body: JSON.stringify(
+                        form
+                    ),
+                }
+            );
 
-  return (
-    <div className="login-container">
+            const data =
+                await res.json();
 
-      <div className="login-box">
+            if (!res.ok) {
+                throw new Error(
+                    data.detail ||
+                        "Login failed"
+                );
+            }
 
-        <h2>Login</h2>
+            localStorage.setItem(
+                "token",
+                data.access_token
+            );
 
-        <input
-          name="username"
-          type="text"
-          placeholder="Username"
-          value={form.username}
-          onChange={handleChange}
-        />
+            alert("Login successful");
+            navigate("/products");
+        } catch (err) {
+            alert(err.message);
+        } finally {
+            setLoading(false);
+        }
+    };
 
-        <input
-          name="password"
-          type="password"
-          placeholder="Password"
-          value={form.password}
-          onChange={handleChange}
-        />
+    return (
+        <div className="login-container">
+            <div className="login-box">
+                <h2>Login</h2>
 
-        <button onClick={handleLogin} disabled={loading}>
-          {loading ? "Logging in..." : "Login"}
-        </button>
+                <input
+                    name="username"
+                    type="text"
+                    placeholder="Username"
+                    value={form.username}
+                    onChange={
+                        handleChange
+                    }
+                />
 
-      </div>
+                <input
+                    name="password"
+                    type="password"
+                    placeholder="Password"
+                    value={form.password}
+                    onChange={
+                        handleChange
+                    }
+                />
 
-    </div>
-  );
+                <button
+                    onClick={handleLogin}
+                    disabled={loading}
+                >
+                    {loading
+                        ? "Logging in..."
+                        : "Login"}
+                </button>
+            </div>
+        </div>
+    );
 };
 
 export default Login;

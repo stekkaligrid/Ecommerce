@@ -4,8 +4,6 @@ body{
     background-color: #fafafa;
 }
 
-    /* Header Page  */
-
 .header{
     height: 80px;
     padding: 0px 180px;
@@ -50,8 +48,6 @@ body{
     transition: 0.3s ease;
     box-shadow: 0 2px 0 rgb(183, 176, 176);
 }
-
-    /* Products Page */
 
 .container{
     padding: 20px 180px;
@@ -138,8 +134,6 @@ body{
     font-weight: 500;
 }
 
-    /* Product Details  */
-
 .product-detail{
     padding: 40px 100px;
     background-color: #fafafa;
@@ -224,8 +218,6 @@ body{
     background-color: rgb(105, 188, 105);
 }
 
-    /* Cart Css */
-
 .cart-page{
     padding: 20px 200px;
     display: flex;
@@ -287,8 +279,6 @@ body{
     background-color: rgb(79, 233, 181);
 }
 
-/* ---------------- Success / Orders ---------------- */
-
 .success-page,
 .orders-page{
     padding: 40px 20px;
@@ -305,8 +295,6 @@ body{
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     margin-bottom: 20px;
 }
-
-/* ---------------- Responsive ---------------- */
 
 @media (max-width: 1200px){
 
@@ -382,8 +370,6 @@ body{
         font-size: 14px;
     }
 }
-
-/* ---------------- Checkout Page ---------------- */
 
 .checkout-page{
     padding: 40px 180px;
@@ -462,8 +448,6 @@ body{
     opacity: 0.7;
     cursor: not-allowed;
 }
-
-/* Filters */
 
 .filter-box{
   position: relative;

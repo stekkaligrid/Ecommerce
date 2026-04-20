@@ -1,39 +1,51 @@
 import { useNavigate } from "react-router-dom";
 
 const Success = () => {
-  const navigate = useNavigate();
+    const navigate = useNavigate();
 
-  return (
-    <div className="success-page">
+    const handleContinueShopping = () => {
+        navigate("/products");
+    };
 
-      <div className="success-box">
+    const handleViewOrders = () => {
+        navigate("/orders");
+    };
 
-        <h1>🎉 Order Placed Successfully!</h1>
+    return (
+        <div className="success-page">
+            <div className="success-box">
+                <h1>
+                    🎉 Order Placed Successfully!
+                </h1>
 
-        <p>Your order has been confirmed.</p>
+                <p>
+                    Your order has been
+                    confirmed.
+                </p>
 
-        <p>It will be delivered soon.</p>
+                <p>
+                    It will be delivered
+                    soon.
+                </p>
 
-        <div className="success-buttons">
+                <div className="success-buttons">
+                    <button
+                        onClick={
+                            handleContinueShopping
+                        }
+                    >
+                        Continue Shopping
+                    </button>
 
-          <button
-            onClick={() => navigate("/products")}
-          >
-            Continue Shopping
-          </button>
-
-          <button
-            onClick={() => navigate("/orders")}
-          >
-            My Orders
-          </button>
-
+                    <button
+                        onClick={handleViewOrders}
+                    >
+                        My Orders
+                    </button>
+                </div>
+            </div>
         </div>
-
-      </div>
-
-    </div>
-  );
+    );
 };
 
 export default Success;

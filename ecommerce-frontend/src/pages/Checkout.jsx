@@ -2,158 +2,167 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const Checkout = ({ cart, setCart }) => {
-  const navigate = useNavigate();
+    const navigate = useNavigate();
 
-  const [form, setForm] = useState({
-    name: "",
-    address: "",
-    phone: ""
-  });
-
-  const [loading, setLoading] = useState(false);
-
-
-  // -------------------------
-  // TOTAL PRICE
-  // -------------------------
-  const totalPrice = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
-
-
-  // -------------------------
-  // INPUT CHANGE
-  // -------------------------
-  const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value
+    const [form, setForm] = useState({
+        name: "",
+        address: "",
+        phone: "",
     });
-  };
 
+    const [loading, setLoading] = useState(false);
 
-  // -------------------------
-  // PLACE ORDER
-  // -------------------------
-  const handleOrder = async () => {
-    if (cart.length === 0) {
-      alert("Your cart is empty");
-      return;
-    }
+    const totalPrice = cart.reduce(
+        (sum, item) =>
+            sum + item.price * item.quantity,
+        0
+    );
 
-    if (!form.name || !form.address || !form.phone) {
-      alert("Please fill all details");
-      return;
-    }
+    const handleChange = (event) => {
+        const { name, value } =
+            event.target;
 
-    try {
-      setLoading(true);
+        setForm((currentForm) => ({
+            ...currentForm,
+            [name]: value,
+        }));
+    };
 
-      const token = localStorage.getItem("token");
-
-      const res = await fetch("http://localhost:8000/checkout", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`
+    const handleOrder = async () => {
+        if (cart.length === 0) {
+            alert("Your cart is empty");
+            return;
         }
-      });
 
-      if (res.status === 401) {
-        localStorage.removeItem("token");
-        navigate("/");
-        return;
-      }
+        if (
+            !form.name ||
+            !form.address ||
+            !form.phone
+        ) {
+            alert(
+                "Please fill all details"
+            );
+            return;
+        }
 
-      const data = await res.json();
+        try {
+            setLoading(true);
 
-      if (!res.ok) {
-        throw new Error(data.detail || "Checkout failed");
-      }
+            const token =
+                localStorage.getItem(
+                    "token"
+                );
 
-      alert(`Order placed successfully 🎉
-Order ID: ${data.order_id}`);
+            const res = await fetch(
+                "http://localhost:8000/checkout",
+                {
+                    method: "POST",
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                }
+            );
 
-      setCart([]);
+            if (res.status === 401) {
+                localStorage.removeItem(
+                    "token"
+                );
 
-      navigate("/success");
+                navigate("/");
+                return;
+            }
 
-    } catch (err) {
-      alert(err.message);
+            const data =
+                await res.json();
 
-    } finally {
-      setLoading(false);
-    }
-  };
+            if (!res.ok) {
+                throw new Error(
+                    data.detail ||
+                        "Checkout failed"
+                );
+            }
 
+            alert(
+                `Order placed successfully 🎉
+                  Order ID: ${data.order_id}`
+            );
 
-  return (
-    <div className="checkout-page">
+            setCart([]);
+            navigate("/success");
+        } catch (err) {
+            alert(err.message);
+        } finally {
+            setLoading(false);
+        }
+    };
 
-      <h1>Checkout</h1>
+    return (
+        <div className="checkout-page">
+            <h1>Checkout</h1>
 
-      {/* CART SUMMARY */}
-      <div className="checkout-summary">
+            <div className="checkout-summary">
+                {cart.map((item) => (
+                    <div key={item.id}>
+                        <p>
+                            {item.title} (
+                            {item.size}) ×{" "}
+                            {item.quantity}
+                        </p>
 
-        {cart.map((item) => (
-          <div key={item.id}>
+                        <p>
+                            ₹{" "}
+                            {item.price *
+                                item.quantity}
+                        </p>
+                    </div>
+                ))}
+            </div>
 
-            <p>
-              {item.title} ({item.size}) × {item.quantity}
-            </p>
+            <h2>Total: ₹{totalPrice}</h2>
 
-            <p>
-              ₹ {item.price * item.quantity}
-            </p>
+            <div className="checkout-form">
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Full Name"
+                    value={form.name}
+                    onChange={
+                        handleChange
+                    }
+                />
 
-          </div>
-        ))}
+                <input
+                    type="text"
+                    name="address"
+                    placeholder="Address"
+                    value={form.address}
+                    onChange={
+                        handleChange
+                    }
+                />
 
-      </div>
+                <input
+                    type="text"
+                    name="phone"
+                    placeholder="Phone Number"
+                    value={form.phone}
+                    onChange={
+                        handleChange
+                    }
+                />
+            </div>
 
-      <h2>Total: ₹{totalPrice}</h2>
-
-
-      {/* FORM */}
-      <div className="checkout-form">
-
-        <input
-          type="text"
-          name="name"
-          placeholder="Full Name"
-          value={form.name}
-          onChange={handleChange}
-        />
-
-        <input
-          type="text"
-          name="address"
-          placeholder="Address"
-          value={form.address}
-          onChange={handleChange}
-        />
-
-        <input
-          type="text"
-          name="phone"
-          placeholder="Phone Number"
-          value={form.phone}
-          onChange={handleChange}
-        />
-
-      </div>
-
-
-      <button
-        className="place-order"
-        onClick={handleOrder}
-        disabled={loading}
-      >
-        {loading ? "Placing Order..." : "Place Order"}
-      </button>
-
-    </div>
-  );
+            <button
+                className="place-order"
+                onClick={handleOrder}
+                disabled={loading}
+            >
+                {loading
+                    ? "Placing Order..."
+                    : "Place Order"}
+            </button>
+        </div>
+    );
 };
 
 export default Checkout;

@@ -2,76 +2,95 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const Orders = () => {
-  const [orders, setOrders] = useState([]);
-  const [loading, setLoading] = useState(true);
+    const [orders, setOrders] = useState([]);
+    const [loading, setLoading] = useState(true);
 
-  const navigate = useNavigate();
+    const navigate = useNavigate();
 
+    useEffect(() => {
+        loadOrders();
+    }, []);
 
-  useEffect(() => {
-    loadOrders();
-  }, []);
+    const loadOrders = async () => {
+        try {
+            const token =
+                localStorage.getItem("token");
 
+            const res = await fetch(
+                "http://localhost:8000/orders",
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                }
+            );
 
-  const loadOrders = async () => {
-    try {
-      const token = localStorage.getItem("token");
+            if (res.status === 401) {
+                localStorage.removeItem(
+                    "token"
+                );
+                navigate("/");
+                return;
+            }
 
-      const res = await fetch("http://localhost:8000/orders", {
-        headers: {
-          Authorization: `Bearer ${token}`
+            const data = await res.json();
+            setOrders(data);
+        } catch (err) {
+            console.error(err);
+        } finally {
+            setLoading(false);
         }
-      });
+    };
 
-      if (res.status === 401) {
-        localStorage.removeItem("token");
-        navigate("/");
-        return;
-      }
+    const formatDate = (date) => {
+        return new Date(
+            date
+        ).toLocaleString();
+    };
 
-      const data = await res.json();
-      setOrders(data);
-
-    } catch (err) {
-      console.error(err);
-
-    } finally {
-      setLoading(false);
+    if (loading) {
+        return <h2>Loading orders...</h2>;
     }
-  };
 
+    return (
+        <div className="orders-page">
+            <h1>My Orders</h1>
 
-  if (loading) return <h2>Loading orders...</h2>;
+            {orders.length === 0 ? (
+                <h3>No orders yet</h3>
+            ) : (
+                orders.map((order) => (
+                    <div
+                        key={order.id}
+                        className="order-card"
+                    >
+                        <h3>
+                            Order #{order.id}
+                        </h3>
 
+                        <p>
+                            Total: ₹{" "}
+                            {
+                                order.total_amount
+                            }
+                        </p>
 
-  return (
-    <div className="orders-page">
+                        <p>
+                            Status:{" "}
+                            {order.status}
+                        </p>
 
-      <h1>My Orders</h1>
-
-      {orders.length === 0 ? (
-        <h3>No orders yet</h3>
-      ) : (
-        orders.map((order) => (
-          <div key={order.id} className="order-card">
-
-            <h3>Order #{order.id}</h3>
-
-            <p>Total: ₹ {order.total_amount}</p>
-
-            <p>Status: {order.status}</p>
-
-            <p>
-              Date:{" "}
-              {new Date(order.created_at).toLocaleString()}
-            </p>
-
-          </div>
-        ))
-      )}
-
-    </div>
-  );
+                        <p>
+                            Date:{" "}
+                            {formatDate(
+                                order.created_at
+                            )}
+                        </p>
+                    </div>
+                ))
+            )}
+        </div>
+    );
 };
 
 export default Orders;
