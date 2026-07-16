@@ -1,153 +1,291 @@
-# E-Commerce Project
+# 🛒 E-Commerce Store
 
-A full-stack e-commerce demo built with:
-- **Frontend:** React + Vite
-- **Backend:** FastAPI + SQLAlchemy
-- **Database:** PostgreSQL
+A full-stack e-commerce web application built using **React**, **FastAPI**, and **PostgreSQL**. The project demonstrates a complete shopping workflow, including authentication, product browsing, cart management, checkout, and order history.
 
-The application supports product browsing, authentication, cart management, checkout, and order history.
+---
 
-## Project Structure
+## Tech Stack
 
-- `ecommerce-backend/`
-  - `main.py` — FastAPI app exposing product, cart, checkout, orders, and login endpoints
-  - `models.py` — SQLAlchemy models for products, cart items, orders, and order items
-  - `database.py` — PostgreSQL connection configuration
-  - `images/` — static product image assets served by FastAPI
+### Frontend
+- React
+- Vite
+- React Router DOM
+- CSS
 
-- `ecommerce-frontend/`
-  - `src/` — React app source code
-  - `src/App.jsx` — application routes and state management
-  - `src/pages/` — pages for login, products, cart, checkout, orders, and success
-  - `src/components/` — UI components, header, product cards, and route protection
-  - `package.json` — frontend dependencies and scripts
+### Backend
+- FastAPI
+- SQLAlchemy
+- JWT Authentication
+- Uvicorn
+
+### Database
+- PostgreSQL
+
+### DevOps
+- Docker
+- Docker Compose
+- Nginx
+
+---
 
 ## Features
 
-- User login with a hard-coded account
-- JWT authentication for protected API access
-- Product listing with category filters
-- Product detail view with size selection and quantity controls
-- Cart management: add items, remove items, and view totals
-- Checkout flow with order creation
-- Order history listing
-- Static image hosting for product images
+- JWT-based user authentication
+- Product catalog with category filtering
+- Product detail page
+- Quantity and size selection
+- Shopping cart management
+- Checkout process
+- Order history
+- Protected routes
+- Responsive UI
+- Dockerized application
+
+---
+
+## Project Structure
+
+```
+E-Commerce/
+│
+├── ecommerce-backend/
+│   ├── main.py
+│   ├── database.py
+│   ├── models.py
+│   ├── requirements.txt
+│   ├── Dockerfile
+│   └── images/
+│
+├── ecommerce-frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── styles/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── package.json
+│   ├── Dockerfile
+│   └── nginx.conf
+│
+├── docker-compose.yml
+└── README.md
+```
+
+---
+
+## Application Architecture
+
+```
+                React + Vite
+                     │
+                REST API (HTTP)
+                     │
+                  FastAPI
+                     │
+                SQLAlchemy ORM
+                     │
+                PostgreSQL
+```
+
+---
 
 ## Backend Setup
 
-### Requirements
-- Python 3.10+ (recommended)
+### Prerequisites
+
+- Python 3.10+
 - PostgreSQL
 
-### Configure the database
-
-The backend uses the PostgreSQL URL defined in `ecommerce-backend/database.py`:
-
-```python
-DATABASE_URL = "postgresql://DB_USER:DB_PASSWORD@localhost:DB_PORT/DB_NAME"
-```
-
-Update this value if your local database username, password, host, port, or database name differ.
-
-Create the database before running the backend:
+### Clone the Repository
 
 ```bash
-createdb e-commerce
+git clone https://github.com/<your-username>/<repository-name>.git
+
+cd <repository-name>
 ```
 
-### Install dependencies
-
-Create and activate a virtual environment inside `ecommerce-backend/`:
+### Create Virtual Environment
 
 ```bash
 cd ecommerce-backend
+
 python3 -m venv .venv
+
 source .venv/bin/activate
 ```
 
-Install the required packages:
+### Install Dependencies
 
 ```bash
-pip install fastapi uvicorn sqlalchemy psycopg2-binary python-jose[cryptography]
+pip install -r requirements.txt
 ```
 
-### Run the backend
+### Configure Environment
+
+Update the database connection inside `database.py` or configure your environment variables.
+
+Example:
+
+```python
+DATABASE_URL = "postgresql://DB_USER:DB_PASSWORD@localhost:5432/DB_NAME"
+```
+
+### Run Backend
 
 ```bash
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
+uvicorn main:app --reload
 ```
 
-The backend API will be available at `http://localhost:8000`.
+Backend runs at
+
+```
+http://localhost:8000
+```
+
+Interactive API documentation
+
+```
+http://localhost:8000/docs
+```
+
+---
 
 ## Frontend Setup
 
-### Requirements
-- Node.js 18+ (recommended)
+### Prerequisites
+
+- Node.js 18+
 - npm
 
-### Install dependencies
+### Install Dependencies
 
 ```bash
 cd ecommerce-frontend
+
 npm install
 ```
 
-### Run the frontend
+### Start Development Server
 
 ```bash
 npm run dev
 ```
 
-The frontend app will be served by Vite at `http://localhost:5173`.
+Frontend runs at
+
+```
+http://localhost:5173
+```
+
+---
 
 ## Docker Setup
 
-A Docker Compose configuration is included to run PostgreSQL, the FastAPI backend, and the built React frontend together.
+The project can be run entirely using Docker.
 
-### Build and start the services
+Build and start all services
 
 ```bash
 docker compose up --build
 ```
 
-### Service ports
+Services
 
-- Frontend: `http://localhost:5173`
-- Backend: `http://localhost:8000`
-- PostgreSQL: `localhost:5432`
+| Service | URL |
+|----------|-----|
+| Frontend | http://localhost:5173 |
+| Backend | http://localhost:8000 |
+| Swagger | http://localhost:8000/docs |
+| PostgreSQL | localhost:5432 |
 
-## Usage
+---
 
-- Open `http://localhost:5173`
-- Login using the default credentials:
-  - Username: `user`
-  - Password: `****`
-- Browse products
-- View product details and add items to cart
-- Manage cart contents
-- Checkout and place orders
-- View past orders
+## Demo Credentials
+
+For demonstration purposes only.
+
+| Username | Password |
+|----------|----------|
+| admin | 1234 |
+
+> **Note:** Authentication currently uses a demo user with JWT tokens. User registration and password hashing can be added in future versions.
+
+---
 
 ## API Endpoints
 
 ### Authentication
-- `POST /login` — login with username and password
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| POST | `/login` | User Login |
 
 ### Products
-- `GET /products` — list all products
-- `GET /products/{id}` — get a product detail
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | `/products` | Get all products |
+| GET | `/products/{id}` | Get product details |
 
 ### Cart
-- `POST /cart/add` — add an item to the cart
-- `GET /cart` — fetch the user cart
-- `DELETE /cart/{id}` — remove a cart item
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| POST | `/cart/add` | Add product to cart |
+| GET | `/cart` | Get cart |
+| DELETE | `/cart/{id}` | Remove item from cart |
 
 ### Orders
-- `POST /checkout` — place an order from the current cart
-- `GET /orders` — get current user orders
 
-
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| POST | `/checkout` | Place order |
+| GET | `/orders` | Get order history |
 
 ---
 
-Enjoy building and extending this e-commerce demo!
+## Screenshots
+
+You can add screenshots here.
+
+```
+screenshots/
+├── login.png
+├── home.png
+├── product.png
+├── cart.png
+├── checkout.png
+└── orders.png
+```
+
+---
+
+## Future Enhancements
+
+- User Registration
+- Password Hashing
+- Refresh Tokens
+- Product Search
+- Wishlist
+- Product Reviews
+- Admin Dashboard
+- Inventory Management
+- Payment Gateway Integration
+- Alembic Database Migrations
+- Unit Tests using Pytest
+- CI/CD Pipeline
+- Deployment to AWS or Render
+
+---
+
+## License
+
+This project was developed for educational and portfolio purposes.
+
+---
+
+## Author
+
+**Sandeep**
+
+GitHub: https://github.com/<your-username>
