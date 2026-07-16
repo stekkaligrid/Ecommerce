@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { IMAGE_URL } from "../api.js";
 
 const ProductCard = ({ product }) => {
     const navigate = useNavigate();
@@ -12,7 +13,7 @@ const ProductCard = ({ product }) => {
     return (
         <div className="card">
             <img
-                src={`http://localhost:8000/images/${product.image}`}
+                src={`${IMAGE_URL}/${product.image}`}
                 alt={product.title}
             />
 

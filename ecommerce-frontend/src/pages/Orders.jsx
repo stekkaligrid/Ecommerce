@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../api.js";
 
 const Orders = () => {
     const [orders, setOrders] = useState([]);
@@ -17,7 +18,7 @@ const Orders = () => {
                 localStorage.getItem("token");
 
             const res = await fetch(
-                "http://localhost:8000/orders",
+                `${API_URL}/orders`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`,

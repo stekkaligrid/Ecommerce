@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { API_URL, IMAGE_URL } from "../api.js";
 
 const ProductDetail = ({ addToCart }) => {
     const { id } = useParams();
@@ -12,7 +13,7 @@ const ProductDetail = ({ addToCart }) => {
 
     useEffect(() => {
         fetch(
-            `http://localhost:8000/products/${id}`
+            `${API_URL}/products/${id}`
         )
             .then((res) => {
                 if (!res.ok) {
@@ -75,9 +76,7 @@ const ProductDetail = ({ addToCart }) => {
             <div className="product-detail-container">
                 <div className="product-image">
                     <img
-                        src={`http://localhost:8000/images/${product.image}`}
-                        width="350"
-                        alt={product.title}
+                        src={`${IMAGE_URL}/${product.image}`}
                     />
                 </div>
 

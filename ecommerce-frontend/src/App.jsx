@@ -7,6 +7,7 @@ import {
 } from "react-router-dom";
 
 import "./styles/App.css";
+import { API_URL } from "./api.js";
 
 import Header from "./components/Header";
 import ProductCard from "./components/ProductCard";
@@ -32,7 +33,7 @@ function App() {
     const hideHeader = location.pathname === "/";
 
     useEffect(() => {
-        fetch("http://localhost:8000/products")
+        fetch(`${API_URL}/products`)
             .then((res) => res.json())
             .then((data) => setProducts(data))
             .catch((err) => console.error(err));
@@ -43,7 +44,7 @@ function App() {
 
         if (!token) return;
 
-        const res = await fetch("http://localhost:8000/cart", {
+        const res = await fetch(`${API_URL}/cart`, {
             headers: {
                 Authorization: `Bearer ${token}`,
             },
@@ -66,7 +67,7 @@ function App() {
     const addToCart = async (product, quantity, size) => {
         const token = localStorage.getItem("token");
 
-        const res = await fetch("http://localhost:8000/cart/add", {
+        const res = await fetch(`${API_URL}/cart/add`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

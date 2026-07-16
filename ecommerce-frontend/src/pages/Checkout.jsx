@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../api.js";
 
 const Checkout = ({ cart, setCart }) => {
     const navigate = useNavigate();
@@ -54,7 +55,7 @@ const Checkout = ({ cart, setCart }) => {
                 );
 
             const res = await fetch(
-                "http://localhost:8000/checkout",
+                `${API_URL}/checkout`,
                 {
                     method: "POST",
                     headers: {

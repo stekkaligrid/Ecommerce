@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
+import { API_URL } from "../api.js";
 
 import "../styles/login.css";
 
@@ -68,7 +69,7 @@ const Login = () => {
             setLoading(true);
 
             const res = await fetch(
-                "http://localhost:8000/login",
+                `${API_URL}/login`,
                 {
                     method: "POST",
                     headers: {

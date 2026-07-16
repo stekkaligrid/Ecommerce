@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { API_URL, IMAGE_URL } from "../api.js";
 
 const Cart = ({ cart, setCart }) => {
     const navigate = useNavigate();
@@ -11,7 +12,7 @@ const Cart = ({ cart, setCart }) => {
     const loadCart = async () => {
         const token = localStorage.getItem("token");
 
-        const res = await fetch("http://localhost:8000/cart", {
+        const res = await fetch(`${API_URL}/cart`, {
             headers: {
                 Authorization: `Bearer ${token}`,
             },
@@ -32,7 +33,7 @@ const Cart = ({ cart, setCart }) => {
         const token = localStorage.getItem("token");
 
         const res = await fetch(
-            `http://localhost:8000/cart/${id}`,
+            `${API_URL}/cart/${id}`,
             {
                 method: "DELETE",
                 headers: {
@@ -75,7 +76,7 @@ const Cart = ({ cart, setCart }) => {
                         >
                             <div className="cart-image">
                                 <img
-                                    src={`http://localhost:8000/images/${item.image}`}
+                                    src={`${IMAGE_URL}/${item.image}`}
                                     width="80"
                                     alt={item.title}
                                 />
