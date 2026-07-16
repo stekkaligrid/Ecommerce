@@ -44,7 +44,7 @@ The application supports product browsing, authentication, cart management, chec
 The backend uses the PostgreSQL URL defined in `ecommerce-backend/database.py`:
 
 ```python
-DATABASE_URL = "postgresql://stekkali:ydnas@localhost:5432/e-commerce"
+DATABASE_URL = "postgresql://DB_USER:DB_PASSWORD@localhost:DB_PORT/DB_NAME"
 ```
 
 Update this value if your local database username, password, host, port, or database name differ.
@@ -120,8 +120,8 @@ docker compose up --build
 
 - Open `http://localhost:5173`
 - Login using the default credentials:
-  - Username: `admin`
-  - Password: `1234`
+  - Username: `user`
+  - Password: `****`
 - Browse products
 - View product details and add items to cart
 - Manage cart contents
@@ -146,20 +146,7 @@ docker compose up --build
 - `POST /checkout` — place an order from the current cart
 - `GET /orders` — get current user orders
 
-## Notes
 
-- The backend uses a hard-coded user account in `ecommerce-backend/main.py`.
-- Authentication is handled via JWT stored in browser `localStorage`.
-- CORS is configured to allow requests from `http://localhost:5173`.
-- Static images are served from `http://localhost:8000/images`.
-
-## Recommended Improvements
-
-- Add real user registration and password hashing
-- Add database migrations (Alembic)
-- Add product seed data scripting
-- Improve cart/order validation and error handling
-- Add a production-ready `.env` configuration for secrets
 
 ---
 
